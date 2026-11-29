@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NearMedic</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7f5;--card:#fff;--ink:#12302b;--mute:#5b7570;--brand:#0b6b5a;--brand2:#e7f3ef;--amber:#f0a500;--line:#d8e5e1;--red:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1b19;--card:#162825;--ink:#e6f2ee;--mute:#93aca6;--brand:#3fc2a7;--brand2:#173530;--line:#27413c}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.45}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--brand);color:#fff;display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.4rem;letter-spacing:-.02em}
+.logo small{display:block;font-weight:400;font-size:.62rem;opacity:.85;letter-spacing:0}
+.search{flex:1;min-width:160px}
+.search input{width:100%;padding:10px 14px;border-radius:8px;border:0;font:inherit;background:#fff;color:#12302b}
+.hbtn{background:transparent;color:#fff;border:1.5px solid #ffffff88;border-radius:8px;padding:8px 12px;font-weight:600}
+.hbtn.fill{background:var(--amber);border-color:var(--amber);color:#2b1d00}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+nav a{padding:6px 14px;border-radius:99px;white-space:nowrap;font-weight:600;color:var(--mute)}
+nav a.on{background:var(--brand);color:#fff}
+main{max-width:1150px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(120deg,var(--brand),#0f8f78);color:#fff;border-radius:14px;padding:34px 24px;margin-bottom:22px}
+.hero h1{margin:0;font-size:clamp(2.2rem,7vw,3.8rem);letter-spacing:-.03em;font-weight:800}
+.hero p{margin:6px 0 18px;font-size:clamp(1rem,3vw,1.3rem)}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#ffffff26;padding:6px 12px;border-radius:99px;font-size:.85rem}
+h2{font-size:1.35rem;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+h2 a{font-size:.9rem;color:var(--brand);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.card:hover{border-color:var(--brand)}
+.tile{height:130px;border-radius:8px;display:grid;place-items:center;overflow:hidden}.tile svg{width:78%;height:78%}.tile img{width:100%;height:100%;object-fit:cover}.about h1{margin-top:0;font-size:2rem;letter-spacing:-.02em}.about p{max-width:65ch}.about .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}@media(max-width:680px){.about .two{grid-template-columns:1fr}}.about .who{background:var(--brand2);border-radius:10px;padding:14px}.about .who b{display:block;font-size:1.05rem}.about .who i{color:var(--brand);font-style:normal;font-weight:600;font-size:.9rem}
+.name{font-weight:600;font-size:.95rem}
+.shop{font-size:.78rem;color:var(--mute)}
+.price{font-weight:800;font-size:1.1rem}
+.mrp{font-weight:400;font-size:.8rem;color:var(--mute);text-decoration:line-through;margin-left:6px}
+.off{color:var(--brand);font-size:.8rem;font-weight:600;margin-left:6px}
+.badge{font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--brand2);color:var(--brand);width:fit-content;font-weight:600}
+.badge.rx{background:#fdeaea;color:var(--red)}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600}
+.btn.alt{background:var(--amber);color:#2b1d00}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.card .btn{margin-top:auto;padding:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.detail{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:22px}
+.detail .tile{height:320px;font-size:8rem}
+@media(max-width:680px){.detail{grid-template-columns:1fr}.detail .tile{height:220px;font-size:6rem}}
+.stars{color:var(--amber);letter-spacing:2px}
+.rev{border-top:1px solid var(--line);padding:10px 0}
+.rev b{font-size:.9rem}
+.line{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .tile{width:64px;height:64px;font-size:2rem;flex:none}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px}
+.qty button{border:0;background:none;padding:4px 10px;font-size:1.1rem;color:var(--ink)}
+.ship{border-left:4px solid var(--brand);padding:6px 12px;margin:10px 0;background:var(--brand2);border-radius:0 8px 8px 0}
+.ship.sch{border-color:var(--amber)}
+.sum{display:flex;justify-content:space-between;padding:4px 0}
+.cols{display:grid;grid-template-columns:1fr 340px;gap:16px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+input,select{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);width:100%;margin:4px 0 10px;background:var(--card);color:var(--ink)}
+label{font-size:.85rem;color:var(--mute)}
+.ok{text-align:center;padding:30px 10px}
+.ok .tick{width:72px;height:72px;border-radius:50%;background:var(--brand);color:#fff;font-size:2.6rem;display:grid;place-items:center;margin:0 auto 10px}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:10;padding:16px}
+.modal.open{display:grid}
+.modal .panel{max-width:460px;width:100%;max-height:90vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:20;display:none}
+.foot{text-align:center;color:var(--mute);font-size:.8rem;padding:24px}
+@media(prefers-reduced-motion:no-preference){.toast.show{animation:pop .25s}@keyframes pop{from{opacity:0;transform:translate(-50%,10px)}}}
+html{-webkit-text-size-adjust:100%}.logo{flex:0 0 auto}.search{order:0}.hbtn,.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}.card .btn{min-height:40px}input,select{font-size:16px}.actions{display:flex;gap:10px;flex-wrap:wrap}.cols>.panel:last-child{position:sticky;top:84px;align-self:start}
+@media(min-width:1100px){main{max-width:1280px}.grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}.tile{height:160px}.hero{padding:48px 40px}}
+@media(max-width:760px){header{padding:8px 12px;gap:8px}.logo{font-size:1.25rem;margin-right:auto}.search{order:3;flex:1 0 100%}.hbtn{padding:8px 10px;font-size:.9rem}.lg{display:none}nav{padding:8px 12px}main{padding:12px}.hero{padding:24px 18px}.cols>.panel:last-child{position:static}.line{flex-wrap:wrap}.line .qty{margin-left:76px}h2{font-size:1.2rem}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{height:112px}.card{padding:8px}.name{font-size:.88rem}.panel{padding:14px}}
+@media(max-width:680px){body{padding-bottom:84px}.actions{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap}.actions .btn{flex:1}.toast{bottom:calc(90px + env(safe-area-inset-bottom,0px));max-width:90vw;text-align:center}.modal{align-items:end;padding:0}.modal .panel{border-radius:16px 16px 0 0;max-width:none}}
+.tl{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}.tl li{font-size:.75rem;padding:3px 9px;border-radius:99px;background:var(--line);color:var(--mute)}.tl li.d{background:var(--brand);color:#fff}.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}.stats div{background:var(--brand2);border-radius:10px;padding:12px}.stats b{display:block;font-size:1.4rem}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}.foot a{text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <a href="#home" class="logo">NearMedic<small>Search • Verify • Get It Delivered</small></a><select aria-label="Location" style="width:auto;margin:0;padding:8px"><option>📍 Kochi</option><option>📍 Kothamangalam</option></select>
+  <div class="search"><input id="q" type="search" placeholder="Search medicines, creams, devices" aria-label="Search products"></div>
+  <button class="hbtn fill" id="upBtn"><span class="lg">Upload </span>prescription</button>
+  <a class="hbtn" href="#cart" id="cartLink">Cart (0)</a>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div class="foot"><a href="#about">About NearMedic</a> · <a href="#page-contact">Contact</a> · <a href="#page-faq">FAQs</a> · <a href="#page-privacy">Privacy Policy</a> · <a href="#page-terms">Terms and Conditions</a> · <a href="#page-returns">Return Policy</a><br>NearMedic acts as a technology and logistics partner. Medicines are billed and dispensed by licensed local pharmacies.</div>
+
+<div class="modal" id="rxModal" role="dialog" aria-modal="true" aria-label="Upload prescription">
+  <div class="panel" id="rxBody"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const SHOPS=["City Medicals","Care Plus Pharmacy","Health First Medicals","LifeCare Medicals","Town Medical Centre","New Kerala Medicals","Wellness Medicals"];
+const DIST=["Kochi Surgical Distributors","Ernakulam MedEquip Wholesale","Marine Drive Health Supplies"];
+const S=i=>SHOPS[i%7], D=i=>DIST[i%3];
+const P=[];
+function add(cat,name,emoji,price,mrp,desc,rx,hue){const id=P.length+1;P.push({id,cat,name,emoji,price,mrp,desc,rx:!!rx,hue,shop:cat==='devices'?D(id):S(id*2+1),rating:(4+((id*7)%10)/10).toFixed(1),count:40+id*13})}
+add('medicines','Paracetamol 650 mg Tablets (15 strip)','💊',32,35,'Relieves fever and mild to moderate pain such as headache and body ache.',0,160);
+add('medicines','Cetirizine 10 mg Tablets (10 strip)','💊',24,28,'Antihistamine for allergic rhinitis, sneezing, itching and watery eyes.',0,200);
+add('medicines','ORS Electrolyte Powder (21.8 g)','🥤',21,23,'Rehydration salts that replace fluids and electrolytes lost in diarrhoea or heat.',0,30);
+add('medicines','Vitamin C 500 mg Chewable (15 tabs)','🍊',45,52,'Daily immunity support in a pleasant orange flavour.',0,35);
+add('medicines','Antacid Gel (170 ml)','🧴',118,130,'Fast relief from acidity, heartburn and gas.',0,95);
+add('medicines','Dry Cough Syrup (100 ml)','🍯',96,110,'Soothes irritating dry cough. Not for children under 6.',0,15);
+add('medicines','Pantoprazole 40 mg Tablets (15 strip)','💊',156,175,'Reduces stomach acid. Prescription required.',1,260);
+add('medicines','Metformin 500 mg Tablets (20 strip)','💊',38,42,'Helps control blood sugar in type 2 diabetes. Prescription required.',1,180);
+add('skincare','Ceramide Moisturising Cream (100 g)','🧴',349,420,'Dermatologist-tested cream that repairs the skin barrier and holds moisture for 24 hours.',0,190);
+add('skincare','Sunscreen Gel SPF 50 PA++++ (50 g)','☀️',499,590,'Lightweight, non-greasy broad-spectrum protection for daily use.',0,50);
+add('skincare','Salicylic Acid Face Wash (100 ml)','🫧',215,250,'Deep cleans pores and helps control acne and excess oil.',0,170);
+add('skincare','Aloe Vera Soothing Gel (150 g)','🌿',189,220,'Cools and calms sun-exposed or irritated skin.',0,120);
+add('skincare','Antifungal Cream (15 g)','🧴',92,105,'Treats ringworm, athlete’s foot and fungal rashes.',0,330);
+add('skincare','Urea 10% Foot Cream (50 g)','🦶',165,190,'Softens cracked heels and dry rough skin.',0,215);
+add('devices','Digital Thermometer','🌡️',249,350,'Fast 10-second reading with a flexible tip, fever beep and memory recall.',0,350);
+add('devices','Automatic Blood Pressure Monitor','🩺',1499,2200,'Upper-arm monitor with large display, irregular heartbeat alert and 90-reading memory.',0,0);
+add('devices','Fingertip Pulse Oximeter','🫀',999,1499,'Measures SpO₂ and pulse rate in seconds with a bright OLED display.',0,20);
+add('devices','Glucometer with 25 Strips','🩸',849,1250,'Accurate blood sugar testing with a small blood sample and 5-second result.',0,340);
+add('devices','Compressor Nebulizer','💨',1699,2400,'Quiet nebulizer for asthma and respiratory care, includes adult and child masks.',0,205);
+const REVS=[["Anita K.",5,"Delivered fast and the pharmacist called to confirm. Very reliable."],["Rajesh M.",4,"Genuine product at the same price as the shop. Packaging was neat."],["Fathima S.",5,"Easy to order for my father. Will reorder every month."],["Joseph T.",4,"Good quality. Delivery was a little late once but worth it."],["Meera P.",5,"Exactly as described. Great service in Kochi."]];
+const CATS={medicines:'Medicines',skincare:'Skin care',devices:'Medical machines'};
+const $=s=>document.querySelector(s), app=$('#app');
+let cart=[],rx=null,orders=[],query='';
+try{cart=JSON.parse(localStorage.getItem('nm_cart')||'[]');orders=JSON.parse(localStorage.getItem('nm_orders')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('nm_cart',JSON.stringify(cart));localStorage.setItem('nm_orders',JSON.stringify(orders))}catch(e){}};
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const find=id=>P.find(p=>p.id==id);
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';e.classList.remove('show');void e.offsetWidth;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+function art(p){const c=`hsl(${p.hue} 55% 42%)`,l=`hsl(${p.hue} 60% 86%)`,n=p.name,W='#f6f8f8',D='#12302b',t=`<text x="50" y="%y" font-size="6" font-weight="700" text-anchor="middle" fill="${c}">${n.split(' ')[0]}</text>`;let s='';
+ if(/Thermometer/.test(n))s=`<rect x="43" y="6" width="14" height="74" rx="7" fill="#e4eaec" stroke="#9aa9ad"/><rect x="39" y="26" width="22" height="24" rx="4" fill="${D}"/><rect x="42" y="30" width="16" height="8" fill="#9fe3c8"/><circle cx="50" cy="43" r="2.5" fill="#e4eaec"/><ellipse cx="50" cy="86" rx="5" ry="8" fill="#c3cfd2"/>`;
+ else if(/Pressure/.test(n))s=`<rect x="8" y="38" width="42" height="42" rx="8" fill="${c}"/><rect x="12" y="44" width="34" height="6" rx="3" fill="#ffffff55"/><rect x="54" y="26" width="38" height="46" rx="6" fill="${W}" stroke="#9aa9ad"/><rect x="59" y="32" width="28" height="20" rx="2" fill="${D}"/><text x="73" y="47" font-size="11" font-weight="700" text-anchor="middle" fill="#9fe3c8">120</text><circle cx="73" cy="62" r="5" fill="${c}"/>`;
+ else if(/Oximeter/.test(n))s=`<rect x="14" y="34" width="72" height="34" rx="14" fill="${W}" stroke="#9aa9ad"/><rect x="24" y="42" width="40" height="18" rx="3" fill="${D}"/><text x="44" y="56" font-size="12" font-weight="700" text-anchor="middle" fill="#9fe3c8">98</text><circle cx="74" cy="51" r="5" fill="${c}"/>`;
+ else if(/Glucometer/.test(n))s=`<rect x="28" y="8" width="44" height="80" rx="9" fill="${W}" stroke="#9aa9ad"/><rect x="34" y="16" width="32" height="26" rx="3" fill="${D}"/><text x="50" y="35" font-size="13" font-weight="700" text-anchor="middle" fill="#9fe3c8">96</text><circle cx="50" cy="58" r="7" fill="${c}"/><rect x="42" y="74" width="16" height="8" rx="2" fill="#c3cfd2"/>`;
+ else if(/Nebulizer/.test(n))s=`<rect x="10" y="36" width="48" height="44" rx="7" fill="${W}" stroke="#9aa9ad"/><rect x="10" y="36" width="48" height="10" rx="5" fill="${c}"/><circle cx="26" cy="62" r="7" fill="${l}"/><path d="M58 62 C70 62 66 44 80 46" stroke="#9aa9ad" stroke-width="3" fill="none"/><path d="M74 40 Q94 44 90 64 Q82 78 72 62 Z" fill="${l}" stroke="${c}" stroke-width="2"/>`;
+ else if(/Tablets|Chewable/.test(n)){let b='';for(let i=0;i<4;i++)for(let j=0;j<2;j++)b+=`<ellipse cx="${38+j*24}" cy="${34+i*14}" rx="8" ry="5.5" fill="#f4f4f4" stroke="#aeb7ba"/>`;s=`<rect x="20" y="10" width="60" height="80" rx="4" fill="#d6dbde" stroke="#aeb7ba"/><rect x="20" y="10" width="60" height="10" fill="${c}"/>${b}<rect x="20" y="78" width="60" height="12" fill="${c}"/>`}
+ else if(/Antifungal|Sunscreen|Aloe|Face Wash/.test(n))s=`<rect x="38" y="4" width="24" height="12" rx="3" fill="${c}"/><path d="M30 16 H70 L66 78 H34 Z" fill="${l}" stroke="${c}" stroke-width="2"/><rect x="32" y="78" width="36" height="9" rx="1" fill="${c}"/><rect x="38" y="34" width="24" height="24" rx="3" fill="#fff"/>${t.replace('%y',48)}`;
+ else if(/Moisturising|Foot Cream/.test(n))s=`<rect x="24" y="26" width="52" height="14" rx="4" fill="${c}"/><rect x="22" y="40" width="56" height="46" rx="9" fill="#fff" stroke="${c}" stroke-width="2"/><rect x="30" y="50" width="40" height="22" rx="3" fill="${l}"/>${t.replace('%y',64)}`;
+ else if(/ORS/.test(n))s=`<path d="M24 14 l4 -4 4 4 4 -4 4 4 4 -4 4 4 4 -4 4 4 4 -4 4 4 4 -4 4 4 V88 H24 Z" fill="${l}" stroke="${c}" stroke-width="2"/><rect x="30" y="36" width="40" height="28" rx="3" fill="#fff"/>${t.replace('%y',53)}`;
+ else s=`<rect x="38" y="6" width="24" height="13" rx="3" fill="${c}"/><rect x="42" y="19" width="16" height="8" fill="#e4eaec"/><rect x="26" y="27" width="48" height="62" rx="9" fill="${l}" stroke="${c}" stroke-width="2"/><rect x="31" y="44" width="38" height="28" rx="3" fill="#fff"/>${t.replace('%y',60)}`;
+ return `<svg viewBox="0 0 100 100" role="img" aria-label="${n}">${s}</svg>`}
+function tile(p){return `<div class="tile" style="background:hsl(${p.hue} 55% 93%)">${p.img?`<img src="${p.img}" alt="${p.name}">`:art(p)}</div>`}
+function stars(r){return '★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r))}
+function card(p){const off=Math.round((1-p.price/p.mrp)*100);return `<div class="card" tabindex="0" onclick="location.hash='p-${p.id}'" onkeydown="if(event.key==='Enter')location.hash='p-${p.id}'">
+${tile(p)}${p.rx?'<span class="badge rx">Prescription needed</span>':''}<div class="name">${p.name}</div>
+<div><span class="stars">${stars(p.rating)}</span> <span class="shop">${p.rating} (${p.count})</span></div>
+<div><span class="price">${inr(p.price)}</span><span class="mrp">${inr(p.mrp)}</span><span class="off">${off}% off</span></div>
+<div class="shop">Sold by ${p.shop}</div>
+<button class="btn" onclick="event.stopPropagation();addCart(${p.id})">Add to cart</button></div>`}
+function addCart(id,n=1){const it=cart.find(c=>c.id==id);it?it.q+=n:cart.push({id,q:n});save();upd();toast('Added to cart. Tap Cart to check out or keep shopping.')}
+function upd(){const n=cart.reduce((a,c)=>a+c.q,0);$('#cartLink').textContent=`Cart (${n})`}
+function nav(r){$('#nav').innerHTML=[['home','All'],...Object.entries(CATS),['prescription','Upload prescription'],['orders','My orders'],['dash','Dashboards'],['about','About']].map(([k,v])=>`<a href="#${k}" class="${r===k?'on':''}">${v}</a>`).join('')}
+
+function home(){
+ const hero=`<section class="hero"><h1>Healthcare, Just Around Your Corner.</h1><p>Shop trusted medicines, skincare and medical devices from nearby medical stores.</p>
+ <div class="row"><span class="pill">Medicines and skin care in 30 minutes</span><span class="pill">Medical machines in 5–7 days</span><span class="pill">Verified by local pharmacists</span></div>
+ <div class='actions0' style='margin-top:18px;display:flex;gap:10px;flex-wrap:wrap'><a class='btn alt' href='#medicines'>Shop now</a><a class='btn' style='background:#fff;color:var(--brand)' href='#prescription'>Upload prescription</a></div></section>`;
+ return hero+info()+Object.keys(CATS).map(c=>`<h2>${CATS[c]}<a href="#${c}">See all</a></h2><div class="grid">${P.filter(p=>p.cat===c).slice(0,c==='devices'?5:6).map(card).join('')}</div>`).join('');
+}
+function list(c){const items=P.filter(p=>p.cat===c);return `<h2>${CATS[c]}</h2><div class="grid">${items.map(card).join('')}</div>`}
+function search(){const q=query.toLowerCase();const items=P.filter(p=>(p.name+p.desc+CATS[p.cat]).toLowerCase().includes(q));return `<h2>${items.length} result${items.length==1?'':'s'} for “${query}”</h2>`+(items.length?`<div class="grid">${items.map(card).join('')}</div>`:'<div class="panel">No products match. Try “thermometer”, “cream” or “tablets”, or upload your prescription and we will find it for you.</div>')}
+function detail(id){const p=find(id);if(!p)return '<div class="panel">Product not found.</div>';const off=Math.round((1-p.price/p.mrp)*100);
+ const revs=[0,1,2].map(i=>REVS[(p.id+i)%5]);
+ return `<a href="#${p.cat}" class="shop">← Back to ${CATS[p.cat]}</a><div class="panel detail" style="margin-top:8px">${tile(p)}<div>
+ <h1 style="margin:0 0 6px;font-size:1.6rem">${p.name}</h1>
+ <div><span class="stars">${stars(p.rating)}</span> ${p.rating} · ${p.count} ratings</div>
+ <p><span class="price" style="font-size:1.8rem">${inr(p.price)}</span><span class="mrp">${inr(p.mrp)}</span><span class="off">${off}% off</span></p>
+ ${p.rx?'<p class="badge rx">Prescription needed. Upload it at checkout.</p>':''}
+ <p>${p.desc}</p><p class="shop">Brand: <b>${p.brand}</b> · ${p.stock>0?'In stock ('+p.stock+' left)':'Out of stock'}</p><ul class="shop">${p.spec.map(x=>`<li>${x}</li>`).join('')}</ul><p class="shop">Demo data: prices, ratings and reviews are samples.</p>
+ <p class="shop">Sold by <b>${p.shop}</b><br>${p.cat==='devices'?'Scheduled delivery in 5–7 days. Full prepayment or ₹250 advance token.':'Express delivery in about 30 minutes. Cash on delivery available.'}</p>
+ <div class="actions"><select id="dq" aria-label="Quantity" style="width:80px;margin:0">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select><button class="btn" onclick="addCart(${p.id},+$('#dq').value)">Add to cart</button><button class="btn alt" onclick="addCart(${p.id},+$('#dq').value);location.hash='cart'">Buy now</button></div></div></div>
+ <div class="panel" style="margin-top:14px"><h3 style="margin-top:0">Customer reviews</h3>${revs.map(r=>`<div class="rev"><b>${r[0]}</b> <span class="stars">${stars(r[1])}</span><div>${r[2]}</div></div>`).join('')}<div class="shop">Demo reviews for illustration.</div></div>`}
+
+function about(){return `<div class="panel about" style="max-width:780px;margin:auto"><h1>About NearMedic</h1>
+<p>In Kochi, every family has a medical shop they know and trust. They know the pharmacist by name. They trust his medicines.</p>
+<p>But there was one problem: that trusted shop could not deliver medicines to their doorstep.</p>
+<p>When someone was sick, elderly, or stuck at home, they still had to travel to the shop. And at the same time, those same trusted local shops were losing customers to big online apps from far-away cities.</p>
+<p><b>That is why we built NearMedic.</b></p>
+<p>NearMedic helps local medical shops deliver medicines to the doorsteps of the customers who already know and trust them.</p>
+<p>We don’t replace your shop. We don’t bring medicines from a distant warehouse. We give your own neighbourhood shop the power to reach you: fast, verified, and safe.</p>
+<p>Search your medicine. Upload your prescription. Your trusted local chemist verifies and packs it. We deliver it to you in 30 minutes.</p>
+<div class="two"><div class="who"><b>For customers</b>Medicines from the shop you know, at your door.</div><div class="who"><b>For local shops</b>More market, more customers, through NearMedic.</div></div>
+<h2 style="margin-top:28px">Our Founders</h2>
+<div class="two"><div class="who"><b>Nygil Antony</b><i>Founder</i><p>Nygil founded NearMedic with one clear intention: local medical shops should not lose their customers just because they don’t have a delivery system. He built NearMedic to give those shops the technology, riders, and market they were missing.</p></div>
+<div class="who"><b>Nevin Augustine</b><i>Co-Founder</i><p>Nevin leads partnerships and operations at NearMedic. He works directly with local pharmacies to onboard them, set up the 1-Spot Micro-Hub delivery system, and make sure every order from a trusted shop reaches its customer on time.</p></div></div>
+<p><b>Together, our mission is simple: help local medical shops grow, by delivering from the shops people already trust.</b></p></div>`}
+function shipments(){const med=cart.filter(c=>find(c.id).cat!=='devices'),dev=cart.filter(c=>find(c.id).cat==='devices');return{med,dev}}
+function totals(){const{med,dev}=shipments();const sub=a=>a.reduce((s,c)=>s+find(c.id).price*c.q,0);const m=sub(med),d=sub(dev);const fee=m>0&&m<599?30:0;return{m,d,fee,total:m+d+fee}}
+function cartView(){
+ if(!cart.length)return `<div class="panel ok"><h2 style="justify-content:center">Your cart is empty</h2><p>Add medicines, skin care or medical machines to get started.</p><a class="btn" href="#home">Browse products</a></div>`;
+ const{med,dev}=shipments(),t=totals();
+ const row=c=>{const p=find(c.id);return `<div class="line">${tile(p)}<div style="flex:1"><div class="name">${p.name}</div><div class="shop">Sold by ${p.shop}${p.rx?' · Prescription needed':''}</div><div class="price">${inr(p.price*c.q)}</div></div>
+ <div class="qty"><button aria-label="Decrease" onclick="qty(${p.id},-1)">−</button><span>${c.q}</span><button aria-label="Increase" onclick="qty(${p.id},1)">+</button></div></div>`};
+ const needRx=cart.some(c=>find(c.id).rx);
+ return `<h2>Your cart</h2><div class="cols"><div class="panel">
+ ${med.length?`<div class="ship"><b>Shipment 1: Express, about 30 minutes</b></div>${med.map(row).join('')}`:''}
+ ${dev.length?`<div class="ship sch"><b>Shipment 2: Scheduled, 5–7 days</b></div>${dev.map(row).join('')}`:''}
+ </div><div class="panel"><h3 style="margin-top:0">Order summary</h3>
+ ${t.m?`<div class="sum"><span>Medicines and skin care</span><span>${inr(t.m)}</span></div>`:''}
+ ${t.d?`<div class="sum"><span>Medical machines</span><span>${inr(t.d)}</span></div>`:''}
+ <div class="sum"><span>Delivery</span><span>${t.fee?inr(t.fee):'Free'}</span></div>
+ <div class="sum" style="font-weight:800;font-size:1.15rem;border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Total</span><span>${inr(t.total)}</span></div>
+ ${t.m&&t.m<599?`<div class="shop">Add ${inr(599-t.m)} more for free delivery.</div>`:''}
+ ${needRx?`<div class="ship sch" style="margin-top:10px">${rx?`Prescription sent to ${rx.shop}.`:'A prescription is needed for some items.'}</div>`:''}
+ <button class="btn alt" style="width:100%;margin-top:12px" onclick="checkout()">Place order</button></div></div>`}
+function qty(id,d){const c=cart.find(x=>x.id==id);c.q+=d;if(c.q<1)cart=cart.filter(x=>x.id!=id);save();upd();route()}
+function checkout(){if(cart.some(c=>find(c.id).rx)&&!rx){toast('Upload your prescription first');openRx();return}
+ app.innerHTML=`<h2>Delivery details</h2><div class="panel" style="max-width:520px"><label>Full name</label><input id="cn" placeholder="Your name"><label>Phone (WhatsApp)</label><input id="cp" type="tel" placeholder="98xxxxxxxx"><label>Address</label><input id="ca" placeholder="House, street"><label>Town</label><input id="ct" placeholder="Kochi"><label>Pincode</label><input id="cz" inputmode="numeric" maxlength="6" placeholder="6 digits"><label>Payment</label><select id="cm"><option>Cash on delivery (express orders only)</option><option>UPI demo payment</option><option>Prepaid (required for machines)</option></select><button class="btn alt" style="width:100%" onclick="placeOrder()">Confirm order</button></div>`}
+function placeOrderOld(){const n=$('#cn').value.trim(),p=$('#cp').value.trim(),a=$('#ca').value.trim();if(!n||!p||!a){toast('Please fill all details');return}
+ const{med,dev}=shipments(),t=totals();const id='NM'+Math.floor(10000+Math.random()*89999);
+ const shops=[...new Set(cart.map(c=>find(c.id).shop))];
+ const o={id,name:n,total:t.total,express:med.length>0,sched:dev.length>0,shops,rx:rx?rx.shop:null};orders.unshift(o);cart=[];save();upd();
+ app.innerHTML=`<div class="panel ok" style="max-width:560px;margin:auto"><div class="tick">✓</div><h2 style="justify-content:center;margin:0">Order placed</h2><p>Thank you, ${n}. Your order <b>${id}</b> for <b>${inr(t.total)}</b> is confirmed.</p>
+ ${o.express?'<div class="ship" style="text-align:left"><b>Express:</b> pharmacist verifies in about 3 minutes, delivery in about 30 minutes.</div>':''}
+ ${o.sched?'<div class="ship sch" style="text-align:left"><b>Scheduled:</b> machines arrive in 5–7 days, afternoon slot.</div>':''}
+ <p class="shop">Fulfilled by: ${shops.join(', ')}</p><a class="btn" href="#home">Continue shopping</a></div>`}
+
+function openRx(){const m=$('#rxModal');$('#rxBody').innerHTML=`<h3 style="margin-top:0">Upload prescription</h3><p class="shop">Your prescription goes to the pharmacy you choose. A licensed pharmacist verifies it and confirms stock.</p>
+ <label>Prescription photo or PDF</label><input type="file" id="rxf" accept="image/*,.pdf">
+ <label>Send to pharmacy</label><select id="rxs">${SHOPS.map(s=>`<option>${s}</option>`).join('')}</select>
+ <div style="display:flex;gap:10px"><button class="btn" onclick="sendRx()">Send prescription</button><button class="btn ghost" onclick="closeRx()">Cancel</button></div>`;m.classList.add('open')}
+function closeRx(){$('#rxModal').classList.remove('open')}
+function sendRx(){const f=$('#rxf').files[0];if(!f){toast('Choose a file to upload');return}const shop=$('#rxs').value;rx={file:f.name,shop};
+ $('#rxBody').innerHTML=`<div class="ok"><div class="tick">✓</div><h3 style="margin:0">Prescription sent</h3><p><b>${f.name}</b> was sent to <b>${shop}</b>. The pharmacist will verify it and confirm stock within 3 minutes on WhatsApp.</p><button class="btn" onclick="closeRx();route()">Done</button></div>`}
+$('#upBtn').onclick=()=>{location.hash='prescription'};
+$('#rxModal').addEventListener('click',e=>{if(e.target.id==='rxModal')closeRx()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRx()});
+$('#q').addEventListener('input',e=>{query=e.target.value.trim();if(query)location.hash='search';else location.hash='home';setTimeout(()=>{$('#q').focus()},0)});
+
+function route(){const h=(location.hash||'#home').slice(1);let r=h;
+ if(h.startsWith('p-')){nav('');app.innerHTML=detail(h.slice(2))}
+ else if(CATS[h]){nav(h);app.innerHTML=list(h)}
+ else if(h==='cart'){nav('');app.innerHTML=cartView()}
+ else if(h==='about'){nav('about');app.innerHTML=about()}
+ else if(h==='prescription'){nav(h);app.innerHTML=rxPage()}
+ else if(h==='orders'){nav(h);app.innerHTML=ordersView()}
+ else if(h==='dash'){nav(h);app.innerHTML=dash()}
+ else if(h.startsWith('done-')){nav('');app.innerHTML=done(h.slice(5))}
+ else if(h.startsWith('page-')){nav('');const g=PG[h.slice(5)]||PG.faq;app.innerHTML=`<div class='panel about'><h1>${g[0]}</h1><p>${g[1]}</p></div>`}
+ else if(h==='search'){nav('');app.innerHTML=search()}
+ else{nav('home');app.innerHTML=home()}
+ if(h!=='search'&&document.activeElement!==$('#q')&&h!=='home')window.scrollTo(0,0)}
+const BR=['VitaCare','MediTrust','DermaPure','CareNova'],SP={medicines:['Form: as listed on pack','Storage: cool, dry place below 25 °C'],skincare:['For external use only','Dermatologist-tested, patch test advised'],devices:['Warranty: 1 year with stamped card','Includes user manual and batteries']};
+P.forEach(p=>{p.brand=BR[p.id%4];p.stock=8+(p.id*7)%40;p.spec=SP[p.cat]});
+const STEPS=['Order Placed','Pharmacy Notified','Pharmacist Verification','Stock Confirmed','Order Packed','Rider Assigned','Out for Delivery','Delivered'],RXST=['Pending Verification','Under Review','Approved','Rejected','Awaiting Customer Information'];
+const PG={faq:['FAQs','Express medicine and skincare orders target 30 minutes after pharmacist confirmation. Medical machines take 5–7 days. Prescription medicines need a valid prescription verified by a pharmacist.'],privacy:['Privacy Policy','This is a demo. Your details stay in your own browser and are not sent to any server.'],terms:['Terms and Conditions','NearMedic is a technology and logistics partner. Medicines are billed and dispensed by licensed pharmacies. Seeded products, prices and reviews are demonstration data.'],returns:['Return Policy','Medicines cannot be returned once dispensed. Medical machines can be returned within 7 days if faulty or sealed, with the warranty card.'],contact:['Contact','Email hello@nearmedic.com · Kochi, Kerala, India. Demo contact details.']};
+let rxs=[],dr={role:'pharmacy',shop:SHOPS[0]};try{rxs=JSON.parse(localStorage.getItem('nm_rx')||'[]')}catch(e){}
+const saveRx=()=>{try{localStorage.setItem('nm_rx',JSON.stringify(rxs))}catch(e){}};
+function info(){return `<div class='three'>${Object.entries(CATS).map(([k,v])=>`<a class='panel' href='#${k}'><b style='font-size:1.15rem'>${v}</b><div class='shop'>Browse ${v.toLowerCase()}</div></a>`).join('')}</div><div class='three'><div class='ship'><b>Express delivery</b><br>Medicines and skin care, target 30 minutes after pharmacist confirmation, subject to local availability.</div><div class='ship sch'><b>Scheduled delivery</b><br>Medical machines, estimated 5–7 days with prepayment.</div></div><div class='panel'><b>Why NearMedic</b><div class='shop'>Trusted local pharmacy partners · Pharmacist prescription verification · Convenient ordering · Local delivery · Transparent pricing (shop MRP, no mark-up)</div></div>`}
+const tl=s=>`<ol class='tl'>${STEPS.map((x,i)=>`<li class='${i<=s?'d':''}'>${x}</li>`).join('')}</ol>`;
+const shipH=s=>`<div class='ship ${s.type.startsWith('Sch')?'sch':''}'><b>${s.id}</b>, ${s.type}<div class='shop'>${s.items.map(i=>find(i.id).name+' ×'+i.q+' ('+i.shop+')').join('; ')}</div>${tl(s.st)}</div>`;
+function placeOrder(){const n=$('#cn').value.trim(),p=$('#cp').value.trim(),a=$('#ca').value.trim(),tw=$('#ct').value.trim(),pin=$('#cz').value.trim(),pay=$('#cm').value;
+if(!n||!/^\d{10}$/.test(p)||!a||!tw||!/^\d{6}$/.test(pin)){toast('Enter name, 10-digit mobile, address, town and 6-digit pincode');return}
+const{med,dev}=shipments(),t=totals();if(dev.length&&pay.startsWith('Cash')){toast('Medical machines need UPI or prepaid payment');return}
+const id='NM'+Math.floor(10000+Math.random()*89999),mk=(it,type,x)=>({id:id+'-'+x,type,st:0,items:it.map(c=>({id:c.id,q:c.q,shop:find(c.id).shop}))}),sh=[];
+if(med.length)sh.push(mk(med,'Express (about 30 min)','S1'));if(dev.length)sh.push(mk(dev,'Scheduled (5–7 days)',med.length?'S2':'S1'));
+orders.unshift({id,date:new Date().toLocaleString('en-IN'),name:n,phone:p,addr:a+', '+tw+' '+pin,pay,total:t.total,sh,rx:rx?rx.shop:null});cart=[];save();upd();location.hash='done-'+id}
+function done(id){const o=orders.find(x=>x.id==id);if(!o)return "<div class='panel'>Order not found.</div>";return `<div class='panel' style='max-width:720px;margin:auto'><div class='ok'><div class='tick'>✓</div><h2 style='justify-content:center;margin:0'>Your order has been placed successfully!</h2></div><p><b>Order ID:</b> ${o.id}<br><b>Date:</b> ${o.date}<br><b>Total:</b> ${inr(o.total)} (${o.pay})<br><b>Deliver to:</b> ${o.addr}</p>${o.sh.map(shipH).join('')}<div style='display:flex;gap:10px;flex-wrap:wrap'><a class='btn' href='#orders'>View my orders</a><a class='btn ghost' href='#home'>Continue shopping</a></div></div>`}
+function ordersView(){return '<h2>My orders</h2>'+(orders.map(o=>`<div class='panel' style='margin-bottom:12px'><b>${o.id}</b> · ${o.date} · ${inr(o.total)}${o.sh.map(shipH).join('')}</div>`).join('')||"<div class='panel'>No orders yet. <a href='#home' style='color:var(--brand)'>Start shopping</a></div>")+'<h2>Prescription requests</h2>'+(rxs.map(r=>`<div class='panel' style='margin-bottom:8px'><b>${r.id}</b> · ${r.file}<br>Sent to ${r.shop} · Status: <b>${r.st}</b></div>`).join('')||"<div class='panel'>No prescriptions uploaded.</div>")}
+function rxPage(){return `<h2>Upload prescription</h2><div class='panel' style='max-width:560px'><label>Prescription (JPG, PNG or PDF)</label><input type='file' id='pf' accept='image/jpeg,image/png,application/pdf' onchange='prevRx(this)'><div id='pv'></div><label>Name</label><input id='pn'><label>Mobile number</label><input id='pm' type='tel' maxlength='10'><label>Delivery address</label><input id='pa'><label>Notes (optional)</label><input id='pt'><button class='btn alt' style='width:100%' onclick='submitRx()'>Submit prescription</button></div>`}
+function prevRx(el){const f=el.files[0];$('#pv').innerHTML=f?(f.type.startsWith('image/')?`<img alt='Prescription preview' style='max-width:100%;max-height:220px;border-radius:8px' src='${URL.createObjectURL(f)}'>`:`<div class='shop'>${f.name}</div>`):''}
+function submitRx(){const f=$('#pf').files[0],n=$('#pn').value.trim(),m=$('#pm').value.trim(),a=$('#pa').value.trim();if(!f||!['image/jpeg','image/png','application/pdf'].includes(f.type)){toast('Choose a JPG, PNG or PDF file');return}if(!n||!/^\d{10}$/.test(m)||!a){toast('Enter name, 10-digit mobile and address');return}
+const shop=SHOPS[+m.slice(-2)%7],r={id:'RX'+Math.floor(10000+Math.random()*89999),file:f.name,name:n,phone:m,addr:a,note:$('#pt').value,shop,st:RXST[0],date:new Date().toLocaleString('en-IN')};rxs.unshift(r);rx={file:f.name,shop};saveRx();
+$('#app').innerHTML=`<div class='panel ok' style='max-width:560px;margin:auto'><div class='tick'>✓</div><h2 style='justify-content:center;margin:0'>Prescription submitted</h2><p>Request <b>${r.id}</b> was assigned to <b>${shop}</b>.<br>Status: <b>${r.st}</b></p><a class='btn' href='#orders'>View status</a></div>`}
+function adv(sid){orders.forEach(o=>o.sh.forEach(s=>{if(s.id==sid&&s.st<7)s.st++}));save();route()}
+function setRx(id,v){rxs.find(r=>r.id==id).st=v;saveRx();route()}
+function dash(){const all=[];orders.forEach(o=>o.sh.forEach(s=>all.push([o,s])));
+const tabs=['pharmacy','rider','admin'].map(r=>`<button class='btn ${dr.role==r?'':'ghost'}' onclick="dr.role='${r}';route()">${r[0].toUpperCase()+r.slice(1)}</button>`).join(' ');let b='';
+if(dr.role=='pharmacy'){b=`<select onchange='dr.shop=this.value;route()'>${SHOPS.map(s=>`<option ${s==dr.shop?'selected':''}>${s}</option>`).join('')}</select><h3>Incoming orders</h3>`+(all.filter(([o,s])=>s.items.some(i=>i.shop==dr.shop)).map(([o,s])=>{const my=s.items.filter(i=>i.shop==dr.shop);return `<div class='ship'><b>${s.id}</b> · ${o.name}, ${o.phone}<div class='shop'>${my.map(i=>find(i.id).name+' ×'+i.q).join('; ')} · ${inr(my.reduce((a,i)=>a+find(i.id).price*i.q,0))}</div>Status: <b>${STEPS[s.st]}</b> ${s.st<4?`<button class='btn' onclick="adv('${s.id}')">Mark: ${STEPS[s.st+1]}</button>`:''}</div>`}).join('')||"<p class='shop'>No orders for this shop yet.</p>")+'<h3>Prescription requests</h3>'+(rxs.filter(r=>r.shop==dr.shop).map(r=>`<div class='ship sch'><b>${r.id}</b> · ${r.name}, ${r.phone}<div class='shop'>${r.file}</div><select onchange="setRx('${r.id}',this.value)">${RXST.map(x=>`<option ${x==r.st?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')||"<p class='shop'>No prescriptions yet.</p>")}
+else if(dr.role=='rider'){b='<h3>Assigned deliveries</h3>'+(all.filter(([o,s])=>s.st>=4).map(([o,s])=>`<div class='ship'><b>${s.id}</b> · ${s.type}<div class='shop'>Pickup: ${[...new Set(s.items.map(i=>i.shop))].join(', ')}<br>Customer: ${o.name}, ${o.phone}<br>${o.addr}</div>Status: <b>${STEPS[s.st]}</b> ${s.st<7?`<button class='btn' onclick="adv('${s.id}')">${['Mark as picked up','Mark as out for delivery','Mark as delivered'][s.st-4]}</button>`:''}</div>`).join('')||"<p class='shop'>No deliveries yet. Pharmacies must pack an order first.</p>")}
+else{const sc=a=>all.filter(x=>x[1].type.startsWith(a)).length;b=`<div class='stats'><div><b>${new Set(orders.map(o=>o.phone)).size}</b>Customers</div><div><b>${orders.length}</b>Orders</div><div><b>${inr(orders.reduce((a,o)=>a+o.total,0))}</b>Revenue (demo)</div><div><b>${SHOPS.length}</b>Active pharmacies</div><div><b>${P.length}</b>Products</div><div><b>${rxs.filter(r=>r.st==RXST[0]).length}</b>Pending prescriptions</div><div><b>${sc('Exp')}</b>Express shipments</div><div><b>${sc('Sch')}</b>Scheduled shipments</div></div>`+all.map(([o,s])=>`<div class='ship'><b>${s.id}</b> · ${o.name} · ${STEPS[s.st]}</div>`).join('')}
+return `<h2>Demo dashboards</h2><div class='shop'>Demo only, no login. Place an order first, then move it through pharmacy and rider steps.</div><div style='display:flex;gap:8px;margin:12px 0'>${tabs}</div><div class='panel'>${b}</div>`}
+window.addEventListener('hashchange',route);upd();route();
+</script>
+</body>
+</html>
